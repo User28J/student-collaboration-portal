@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h2>My Courses</h2>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Instructor</th>
+                <th>Status</th>
+                <th>Progress</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.name }}</td>
+                <td>{{ course.instructor }}</td>
+                <td>
+                    <span class="status-badge {% if course.status == 'Completed' %}completed{% elif course.status == 'In Progress' %}progress{% else %}upcoming{% endif %}">
+                        {{ course.status }}
+                    </span>
+                </td>
+                <td>
+                    <div class="mini-progress">
+                        <div class="mini-progress-fill" style="width: {{ course.progress }}%;"></div>
+                    </div>
+                    <small>{{ course.progress }}%</small>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

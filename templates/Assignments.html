@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h2>Assignments</h2>
+    </div>
+
+    <form method="POST" class="form-grid">
+        <input type="text" name="title" placeholder="Assignment Title" required>
+
+        <select name="course" required>
+            <option value="">Select Course</option>
+            {% for course in courses %}
+            <option value="{{ course.name }}">{{ course.name }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="text" name="deadline" placeholder="Deadline (e.g. 20 Apr 2026)" required>
+
+        <select name="status" required>
+            <option value="Pending">Pending</option>
+            <option value="In Review">In Review</option>
+            <option value="Submitted">Submitted</option>
+        </select>
+
+        <button type="submit">Add Assignment</button>
+    </form>
+</div>
+
+<div class="panel mt-20">
+    <div class="panel-header">
+        <h2>Assignment List</h2>
+    </div>
+
+    <div class="assignment-list">
+        {% for assignment in assignments %}
+        <div class="assignment-item">
+            <div>
+                <strong>{{ assignment.title }}</strong>
+                <p>{{ assignment.course }}</p>
+            </div>
+            <div class="assignment-meta">
+                <span>{{ assignment.deadline }}</span>
+                <span class="status-badge {% if assignment.status == 'Submitted' %}completed{% elif assignment.status == 'In Review' %}progress{% else %}upcoming{% endif %}">
+                    {{ assignment.status }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

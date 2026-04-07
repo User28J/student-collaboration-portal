@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-card">
+    <div>
+        <h1>Dashboard Overview</h1>
+        <p>Monitor academic progress, assignments, and course activities in one place.</p>
+    </div>
+    <div class="hero-badge">Live App</div>
+</section>
+
+<section class="stats-row">
+    <div class="stat-card">
+        <h3>{{ stats.total_courses }}</h3>
+        <p>Total Courses</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.overall_progress }}%</h3>
+        <p>Overall Progress</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.announcements }}</h3>
+        <p>Announcements</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.assignments_due }}</h3>
+        <p>Assignments Due</p>
+    </div>
+</section>
+
+<section class="dashboard-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <h2>My Courses</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.instructor }}</td>
+                    <td>
+                        <span class="status-badge {% if course.status == 'Completed' %}completed{% elif course.status == 'In Progress' %}progress{% else %}upcoming{% endif %}">
+                            {{ course.status }}
+                        </span>
+                    </td>
+                    <td>{{ course.progress }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Recent Announcements</h2>
+        </div>
+        <ul class="announcement-list">
+            {% for item in announcements %}
+            <li>
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.date }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

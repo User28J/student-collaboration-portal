@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h2>Discussion Forum</h2>
+    </div>
+
+    <form method="POST" class="discussion-form">
+        <textarea name="message" rows="4" placeholder="Write your discussion post here..." required></textarea>
+        <button type="submit">Post Message</button>
+    </form>
+</div>
+
+<div class="panel mt-20">
+    <div class="panel-header">
+        <h2>Recent Posts</h2>
+    </div>
+
+    {% if posts %}
+        {% for post in posts %}
+        <div class="discussion-post">
+            <strong>{{ post.author }}</strong>
+            <p>{{ post.message }}</p>
+            <span>{{ post.created_at }}</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No posts yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

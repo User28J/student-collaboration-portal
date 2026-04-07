@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Collaboration Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="topbar">
+        <div class="brand">Student Portal</div>
+        <div class="topbar-right">
+            <span>{{ student.semester }}</span>
+            <span class="user-chip">{{ student.full_name }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Navigation</h3>
+            <ul class="sidebar-menu">
+                <li class="{% if active_page == 'dashboard' %}active{% endif %}">
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                </li>
+                <li class="{% if active_page == 'courses' %}active{% endif %}">
+                    <a href="{{ url_for('courses') }}">My Courses</a>
+                </li>
+                <li class="{% if active_page == 'assignments' %}active{% endif %}">
+                    <a href="{{ url_for('assignments') }}">Assignments</a>
+                </li>
+                <li class="{% if active_page == 'announcements' %}active{% endif %}">
+                    <a href="{{ url_for('announcements') }}">Announcements</a>
+                </li>
+                <li class="{% if active_page == 'discussion' %}active{% endif %}">
+                    <a href="{{ url_for('discussion') }}">Discussion Forum</a>
+                </li>
+                <li class="{% if active_page == 'profile' %}active{% endif %}">
+                    <a href="{{ url_for('profile') }}">Profile</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-card">
+                <h4>Student Details</h4>
+                <p><strong>ID:</strong> {{ student.student_id }}</p>
+                <p><strong>Program:</strong> {{ student.program }}</p>
+                <p><strong>Email:</strong> {{ student.email }}</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

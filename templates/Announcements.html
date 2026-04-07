@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h2>Announcements</h2>
+    </div>
+
+    <ul class="announcement-list">
+        {% for item in announcements %}
+        <li>
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.date }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

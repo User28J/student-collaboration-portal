@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h2>Profile</h2>
+    </div>
+
+    <div class="profile-grid">
+        <div><strong>Full Name:</strong></div><div>{{ student.full_name }}</div>
+        <div><strong>Student ID:</strong></div><div>{{ student.student_id }}</div>
+        <div><strong>Program:</strong></div><div>{{ student.program }}</div>
+        <div><strong>Semester:</strong></div><div>{{ student.semester }}</div>
+        <div><strong>Email:</strong></div><div>{{ student.email }}</div>
+        <div><strong>Username:</strong></div><div>{{ student.username }}</div>
+    </div>
+</div>
+{% endblock %}
